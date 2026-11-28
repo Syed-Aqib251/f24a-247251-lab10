@@ -18,18 +18,18 @@ export default function OrdersPage() {
         <div className="stat"><p className="stat-label">Order value</p><span className="stat-value"><small>Rs</small> {totalValue.toLocaleString("en-PK")}</span></div>
       </section>
       <section aria-labelledby="all-orders">
-        <div className="section-bar"><h2 id="all-orders">All orders</h2><p>Four garments in the workroom</p></div>
+        <div className="section-bar"><h2 id="all-orders">All orders</h2><p>Select an order to view its details</p></div>
         <div className="order-table">
           <div className="table-head" aria-hidden="true"><span>No.</span><span>Customer</span><span>Garment</span><span>Price</span><span>Due day</span><span /></div>
           {orders.map((order) => (
-            <div  className="order-row" key={order.id}>
+            <Link href={`/orders/${order.id}`} prefetch={false} aria-label={`Order ${order.id}: ${order.customer}, ${order.dress}, Rs ${order.price}, due ${order.due}`} className="order-row" key={order.id}>
               <span className="order-number">{String(order.id).padStart(2, "0")}</span>
               <span className="customer">{order.customer}<small>ORDER #{String(order.id).padStart(3, "0")}</small></span>
               <span className="dress">{order.dress}</span>
               <span className="price">Rs {order.price.toLocaleString("en-PK")}</span>
               <span className="due-pill">{order.due}</span>
               <span className="row-arrow" aria-hidden="true">↗</span>
-            </div>
+            </Link>
           ))}
         </div>
         <div className="list-footer"><p className="monday-count">Due Monday: {mondayCount}</p><p>Good work begins with the little details.</p></div>
