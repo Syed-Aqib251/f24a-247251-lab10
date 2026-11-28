@@ -1,4 +1,5 @@
 import Link from "next/link";
+import StitchedButton from "../../StitchedButton";
 import { notFound } from "next/navigation";
 import orders from "../../orders";
 
@@ -22,7 +23,7 @@ export default async function OrderPage({ params }) {
           <dl className="details"><div><dt>Customer</dt><dd>{order.customer}</dd></div><div><dt>Garment</dt><dd>{order.dress}</dd></div><div><dt>Agreed price</dt><dd>Rs {order.price.toLocaleString("en-PK")}</dd></div><div><dt>Due day</dt><dd>{order.due}</dd></div></dl>
           <p className="detail-note">Every detail matters, from the first cut to the last stitch.</p>
         </section>
-        <section className="status-card" aria-labelledby="stitching-status"><span className="status-icon" aria-hidden="true">✂</span><h2 id="stitching-status">Stitching status</h2><p className="status-line">Not stitched</p><p className="status-help">The garment is waiting for its final stitch.</p></section>
+        <section className="status-card" aria-labelledby="stitching-status"><span className="status-icon" aria-hidden="true">✂</span><h2 id="stitching-status">Stitching status</h2><StitchedButton key={order.id} orderId={order.id} /></section>
       </div>
       <Link className="back-link" href="/orders">← Back to the order book</Link>
     </>
